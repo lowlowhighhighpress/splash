@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Low High High Press</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* pull sn pro via jsdelivr from the supernotes repo */
+        @font-face {
+            font-family: 'SN Pro';
+            src: url('https://cdn.jsdelivr.net/gh/supernotes/sn-pro@main/fonts/woff2/SNPro-Regular.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'SN Pro';
+            src: url('https://cdn.jsdelivr.net/gh/supernotes/sn-pro@main/fonts/woff2/SNPro-Black.woff2') format('woff2');
+            font-weight: 800;
+        }
+
+        /* reset and base styles */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'SN Pro', 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* moving radial gradient animation */
+        body {
+            /* adding percentages and scaling the background size up creates a much softer blend */
+            background: radial-gradient(circle at center, #6219ef 0%, #ce10ba 25%, #db1256 50%, #af9bf4 75%, #ee2df6 100%);
+            background-size: 600% 600%;
+            /* slowed down to 20s for a calmer, softer feel */
+            animation: radialShift 20s ease-in-out infinite;
+        }
+
+        /* pans the background around the screen */
+        @keyframes radialShift {
+            0% { background-position: 0% 0%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* container for content */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* typography styling */
+        h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: 3px;
+            line-height: 1.1;
+            /* deep purple shadow for a retro vibe that matches the gradient */
+            text-shadow: 5px 5px 0px #1c053a, 
+                         10px 10px 0px rgba(0, 0, 0, 0.3);
+        }
+
+        /* email button styling */
+        .email-link {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 12px 30px;
+            border: 3px solid #ffffff;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+            box-shadow: 4px 4px 0px #1c053a;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* interactive hover effect */
+        .email-link:hover {
+            background: #ffffff;
+            color: #1c053a;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #1c053a;
+        }
+
+        /* active click effect */
+        .email-link:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #1c053a;
+        }
+
+        /* responsive styling for smaller screens */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 3rem;
+                text-shadow: 3px 3px 0px #1c053a, 
+                             6px 6px 0px rgba(0, 0, 0, 0.3);
+            }
+            .email-link {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>low low high high press</h1>
+        <a href="mailto:lowlowhighhighpress@gmail.com" class="email-link">contact us</a>
+    </div>
+
+</body>
+</html>
